@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة الشعبية</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f1f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 24px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      color: #555;
+      font-weight: 500;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .result {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 10px;
+      background-color: #e2e3e5;
+      color: #383d41;
+      transition: 0.3s ease;
+    }
+    .win {
+      background-color: #d4edda !important;
+      color: #155724 !important;
+    }
+    .loss {
+      background-color: #f8d7da !important;
+      color: #721c24 !important;
+    }
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+    .footer a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .reset-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #e0e0e0;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .reset-btn:hover {
+      background-color: #d6d6d6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>احسب نقاطك مع بيكادو</h2>
+    <div class="subtitle">حاسبة نقاط معركة الشعبية الفردية</div>
+    <label for="myPopularity">شعبيتي:</label>
+    <input type="number" id="myPopularity" min="0" placeholder="أدخل شعبيتك" oninput="calculate()">
+    <label for="opponentPopularity">شعبية الخصم:</label>
+    <input type="number" id="opponentPopularity" min="0" placeholder="أدخل شعبية خصمك" oninput="calculate()">
+    <div class="result" id="resultBox">
+      <p><strong>النتيجة:</strong> <span id="battleOutcome">-</span></p>
+      <p><strong>نقاطي:</strong> <span id="myScore">-</span></p>
+      <p><strong>نقاط خصمي:</strong> <span id="opponentWin">-</span></p>
+    </div>
+    <button class="reset-btn" onclick="resetCalculator()">إعادة تعيين</button>
+    <div class="footer">
+      <div>تابعنا على قناة التليجرام: <a href="https://t.me/TPG_7" target="_blank">@TPG_7</a></div>
+      <div>بيكادو</div>
+    </div>
+  </div>
+  <script>
+    function getPoints(popularity) {
+      if (popularity >= 2000000) return 42;
+      if (popularity >= 900000) return 40;
+      if (popularity >= 500000) return 36;
+      if (popularity >= 260000) return 32;
+      if (popularity >= 120000) return 28;
+      if (popularity >= 50000) return 24;
+      if (popularity >= 15000) return 20;
+      if (popularity >= 8000) return 16;
+      if (popularity >= 4000) return 14;
+      if (popularity >= 2010) return 10;
+      if (popularity >= 0) return 6;
+      return 0;
+    }
+
+    function calculate() {
+      const myInput = document.getElementById("myPopularity");
+      const oppInput = document.getElementById("opponentPopularity");
+      const myPop = parseInt(myInput.value);
+      const oppPop = parseInt(oppInput.value);
+
+      const resultBox = document.getElementById("resultBox");
+      const outcomeEl = document.getElementById("battleOutcome");
+      const myScoreEl = document.getElementById("myScore");
+      const oppScoreEl = document.getElementById("opponentWin");
+
+      const myInputValid = !isNaN(myPop) && myInput.value !== "";
+      const oppInputValid = !isNaN(oppPop) && oppInput.value !== "";
+
+      if (myInputValid && oppInputValid) {
+        const myScore = getPoints(myPop);
+        const oppScore = getPoints(oppPop);
+
+        myScoreEl.textContent = myScore;
+        oppScoreEl.textContent = oppScore;
+
+        if (myScore > oppScore) {
+          outcomeEl.textContent = "فزت!";
+          resultBox.classList.remove("loss");
+          resultBox.classList.add("win");
+        } else if (myScore < oppScore) {
+          outcomeEl.textContent = "خسرت!";
+          resultBox.classList.remove("win");
+          resultBox.classList.add("loss");
+        } else {
+          outcomeEl.textContent = "تعادل!";
+          resultBox.classList.remove("win", "loss");
+        }
+      } else {
+        outcomeEl.textContent = "-";
+        myScoreEl.textContent = "-";
+        oppScoreEl.textContent = "-";
+        resultBox.classList.remove("win", "loss");
+      }
+    }
+
+    function resetCalculator() {
+      document.getElementById("myPopularity").value = "";
+      document.getElementById("opponentPopularity").value = "";
+      document.getElementById("battleOutcome").textContent = "-";
+      document.getElementById("myScore").textContent = "-";
+      document.getElementById("opponentWin").textContent = "-";
+      const resultBox = document.getElementById("resultBox");
+      resultBox.classList.remove("win", "loss");
+    }
+  </script>
+</body>
+</html>
